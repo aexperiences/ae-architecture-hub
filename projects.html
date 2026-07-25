@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Projects</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1320px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+  .stat .n{font-family:Georgia,serif;font-weight:800;font-size:20px;color:var(--accent)}
+  .stat .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+  .sp{flex:1}
+  .btn{background:linear-gradient(180deg,var(--accent),var(--accent2));color:var(--onAccent);border:none;border-radius:10px;padding:11px 17px;font-weight:700;font-family:Georgia,serif;font-size:14px;cursor:pointer}
+  .board{display:flex;gap:13px;overflow-x:auto;padding-bottom:12px}
+  .col{flex:0 0 258px;background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:9px;min-height:120px}
+  .col h3{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between;align-items:baseline}
+  .col h3 .v{font-family:Inter;font-weight:600;font-size:11px;color:var(--mut)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(30,40,50,.05);transition:.12s}
+  .card:hover{transform:translateY(-1px);border-color:var(--accent);box-shadow:0 8px 18px rgba(30,40,50,.1)}
+  .card .nm{font-weight:700;font-size:14px;line-height:1.25}
+  .card .ci{font-size:11.5px;color:var(--mut)}
+  .card .fee{font-family:Georgia,serif;font-weight:800;font-size:15px;color:var(--accent);margin:5px 0 3px}
+  .bar2{height:6px;border-radius:99px;background:var(--line2);overflow:hidden;margin:6px 0 3px}
+  .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
+  .rw{display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px}
+  .badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.06);color:var(--ink2)}
+  .fl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:99px}
+  .fl.g{background:#eef6f0;color:#2f6a52}.fl.a{background:#fbf4e9;color:#a9741a}.fl.n{background:rgba(0,0,0,.06);color:var(--ink2)}
+  .cl{font-size:11.5px;color:var(--ink2)}
+  .empty{color:var(--mut);font-size:12px;padding:8px 2px}
+  .scrim{position:fixed;inset:0;background:rgba(20,25,30,.5);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+  .scrim.on{display:flex}
+  .modal{background:var(--card);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .modal h2{color:var(--accent);font-size:20px;margin-bottom:12px}
+  .fld{margin-bottom:9px}.fld label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--mut);font-weight:700;margin-bottom:4px}
+  .fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13.5px;background:var(--paper);color:var(--ink)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mrow{display:flex;gap:9px;margin-top:14px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink2)}
+  .del{color:#b23b3b;border-color:#e6c0c0}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/data.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow" id="eb"></div>
+  <h1 id="h1">Projects</h1>
+  <div class="bar">
+    <div class="stat"><div class="n" id="kActive">—</div><div class="l">Active</div></div>
+    <div class="stat"><div class="n" id="kFee">—</div><div class="l">Contract value</div></div>
+    <div class="stat"><div class="n" id="kEarned">—</div><div class="l">Earned to date</div></div>
+    <div class="sp"></div>
+    <button class="btn" id="newBtn" onclick="openNew()">＋ New</button>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+
+<div class="scrim" id="scrim" onclick="if(event.target===this)close2()"><div class="modal">
+  <h2 id="mTitle">New project</h2>
+  <div class="fld"><label>Project name</label><input id="f_name" placeholder="e.g. Riverside Branch Library"></div>
+  <div class="two"><div class="fld"><label>Client</label><input id="f_client" list="clientList" placeholder="Client"><datalist id="clientList"></datalist></div>
+    <div class="fld"><label>Number</label><input id="f_number" placeholder="25-001"></div></div>
+  <div class="two"><div class="fld" id="typeWrap"><label id="typeLbl">Type</label><select id="f_type"></select></div>
+    <div class="fld"><label>Phase</label><select id="f_phase"></select></div></div>
+  <div class="two"><div class="fld"><label>% complete</label><input id="f_pctComplete" type="number" min="0" max="100" placeholder="0"></div>
+    <div class="fld" id="flagWrap"><label id="flagLbl">Status</label><select id="f_flag"></select></div></div>
+  <div class="two"><div class="fld"><label>Contract fee ($)</label><input id="f_fee" type="number" placeholder="0"></div>
+    <div class="fld"><label>Billed to date ($)</label><input id="f_billedToDate" type="number" placeholder="0"></div></div>
+  <div class="two"><div class="fld"><label>Lead</label><input id="f_lead" placeholder="Project lead"></div>
+    <div class="fld"><label>Target date</label><input id="f_targetDate" type="date"></div></div>
+  <div class="fld"><label>Notes</label><textarea id="f_notes" style="min-height:52px"></textarea></div>
+  <div class="mrow"><button class="btn" style="flex:1" onclick="saveIt()">Save</button><button class="mini del" id="delBtn" onclick="delIt()">Delete</button><button class="mini" onclick="close2()">Cancel</button></div>
+</div></div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return n>=1000?'$'+Math.round(n).toLocaleString():(n?'$'+n:'$0');};
+  var C=window.HUB_CONFIG||{}, BR=C.brand||{}, PHASES=(C.phases&&C.phases.length?C.phases:['Active','Complete']), LAST=PHASES[PHASES.length-1];
+  var NOUN=C.projectNoun||'Project', TYPES=C.types||[], FLAG=C.projectFlag||null;
+  var PROJECTS=[], CUR=null;
+  el('eb').textContent=BR.name||''; el('h1').textContent=NOUN+'s'; document.title=(BR.name||'OS')+' · '+NOUN+'s'; el('newBtn').textContent='＋ New '+NOUN.toLowerCase();
+  el('f_phase').innerHTML=PHASES.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+  if(TYPES.length){ el('f_type').innerHTML=TYPES.map(function(s){return '<option>'+esc(s)+'</option>';}).join(''); if(C.typeLabel)el('typeLbl').textContent=C.typeLabel; } else { el('typeWrap').style.display='none'; }
+  if(FLAG&&FLAG.options&&FLAG.options.length){ el('flagLbl').textContent=FLAG.label||'Status'; el('f_flag').innerHTML=FLAG.options.map(function(s){return '<option>'+esc(s)+'</option>';}).join(''); } else { el('flagWrap').style.display='none'; }
+  window.HUBDATA.list('clients').then(function(a){ el('clientList').innerHTML=(a||[]).map(function(x){return '<option value="'+esc(x.name)+'">';}).join(''); });
+
+  var earned=function(p){return (+p.fee||0)*(+p.pctComplete||0)/100;};
+  var active=function(p){return (p.phase||PHASES[0])!==LAST;};
+  function flagClass(v){ if(!FLAG)return 'n'; var i=FLAG.options.indexOf(v); if(i<0)return 'n'; if(i===FLAG.options.length-1)return 'g'; if(i===0)return 'n'; return 'a'; }
+
+  function load(){ window.HUBDATA.list('projects').then(function(a){ PROJECTS=a||[]; render(); }); }
+  function render(){
+    var act=PROJECTS.filter(active);
+    el('kActive').textContent=act.length;
+    el('kFee').textContent=money(act.reduce(function(s,p){return s+(+p.fee||0);},0));
+    el('kEarned').textContent=money(act.reduce(function(s,p){return s+earned(p);},0));
+    el('board').innerHTML=PHASES.map(function(ph){
+      var items=PROJECTS.filter(function(p){return (p.phase||PHASES[0])===ph;});
+      var val=items.reduce(function(s,p){return s+(+p.fee||0);},0);
+      return '<div class="col"><h3>'+esc(ph)+' <span class="v">'+items.length+(val?' · '+money(val):'')+'</span></h3>'+
+        (items.length?items.map(card).join(''):'<div class="empty">—</div>')+'</div>';
+    }).join('');
+    document.querySelectorAll('[data-id]').forEach(function(c){c.addEventListener('click',function(){openEdit(c.getAttribute('data-id'));});});
+  }
+  function card(p){
+    var pct=Math.max(0,Math.min(100,+p.pctComplete||0));
+    return '<div class="card" data-id="'+esc(p.id)+'"><div class="nm">'+esc(p.name||'—')+'</div>'+
+      '<div class="ci">'+esc(p.client||'')+(p.number?' · '+esc(p.number):'')+'</div>'+
+      (p.fee?'<div class="fee">'+money(p.fee)+'</div>':'')+
+      '<div class="bar2"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="ci">'+pct+'% complete'+(p.lead?' · '+esc(p.lead):'')+'</div>'+
+      '<div class="rw">'+(p.type?'<span class="badge">'+esc(p.type)+'</span>':'<span></span>')+(FLAG&&p.flag?'<span class="fl '+flagClass(p.flag)+'">'+esc(p.flag)+'</span>':'')+'</div>'+
+      (p.targetDate?'<div class="ci" style="margin-top:5px">🎯 '+esc(p.targetDate)+'</div>':'')+'</div>';
+  }
+  var F=['name','client','number','type','phase','pctComplete','fee','billedToDate','lead','targetDate','flag','notes'];
+  function openNew(){ CUR=null; el('mTitle').textContent='New '+NOUN.toLowerCase(); F.forEach(function(k){var e=el('f_'+k); if(!e)return; e.value=k==='phase'?PHASES[0]:(k==='type'?(TYPES[0]||''):(k==='flag'?((FLAG&&FLAG.options[0])||''):''));}); el('delBtn').style.display='none'; el('scrim').classList.add('on'); el('f_name').focus(); }
+  function openEdit(id){ CUR=PROJECTS.find(function(x){return x.id===id;}); if(!CUR)return; el('mTitle').textContent='Edit '+NOUN.toLowerCase(); F.forEach(function(k){var e=el('f_'+k); if(!e)return; e.value=CUR[k]==null?'':CUR[k];}); el('delBtn').style.display=''; el('scrim').classList.add('on'); }
+  function saveIt(){ var rec=CUR?Object.assign({},CUR):{}; F.forEach(function(k){var e=el('f_'+k); if(!e)return; var v=e.value; if(k==='pctComplete'||k==='fee'||k==='billedToDate')v=v===''?'':+v; rec[k]=v;}); window.HUBDATA.save('projects',rec).then(function(){close2();load();}); }
+  function delIt(){ if(!CUR||!confirm('Delete this '+NOUN.toLowerCase()+'?'))return; window.HUBDATA.del('projects',CUR.id).then(function(){close2();load();}); }
+  function close2(){ el('scrim').classList.remove('on'); }
+  window.openNew=openNew;window.saveIt=saveIt;window.delIt=delIt;window.close2=close2;
+
+  window.AssistantContext=function(){ return { view:(NOUN+'s pipeline'), phases:PHASES.join(' → '),
+    projects:PROJECTS.slice(0,24).map(function(p){return {name:p.name,client:p.client,number:p.number,type:p.type,phase:p.phase,pctComplete:p.pctComplete,fee:p.fee,billedToDate:p.billedToDate,lead:p.lead,targetDate:p.targetDate,status:p.flag,notes:p.notes};}) }; };
+  load();
+})();
+</script>
+</body>
+</html>

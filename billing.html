@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Billing</title>
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js"></script>
+<style>
+  *{box-sizing:border-box}html,body{margin:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink,#1d1a16);background:var(--paper,#f4f1ea);min-height:100vh}
+  h1,h2,h3{font-family:Georgia,serif;font-weight:800;margin:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 20px 70px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0 8px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpi .n{font-family:Georgia,serif;font-weight:800;font-size:24px;color:var(--accent)}
+  .kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .kpi.soft .n{color:var(--ink2)}
+  h3.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 0 8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 13px;border-bottom:1px solid var(--line)}
+  td{padding:11px 13px;border-bottom:1px solid var(--line2);font-size:14px}
+  tr:last-child td{border-bottom:none}
+  td.r,th.r{text-align:right}
+  .g{font-family:Georgia,serif;font-weight:700}
+  .accent{color:var(--accent);font-weight:700}
+  .mut{color:var(--mut)}
+  .ph{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.06);color:var(--ink2)}
+  .foot{color:var(--mut);font-size:11.5px;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<script src="/hub-nav.js" defer></script>
+<script src="/data.js"></script>
+<script src="/assistant.js" defer></script>
+<div class="wrap">
+  <div class="eyebrow" id="eb"></div>
+  <h1>Billing</h1>
+  <div class="cards">
+    <div class="kpi soft"><div class="n" id="kFee">—</div><div class="l">Contract value (all)</div></div>
+    <div class="kpi"><div class="n" id="kEarned">—</div><div class="l">Earned to date</div></div>
+    <div class="kpi soft"><div class="n" id="kBilled">—</div><div class="l">Billed to date</div></div>
+    <div class="kpi"><div class="n" id="kUnbilled">—</div><div class="l">Unbilled (ready to invoice)</div></div>
+  </div>
+  <h3 class="sec">By project — phase billing</h3>
+  <table><thead><tr><th>Project</th><th>Phase</th><th class="r">Fee</th><th class="r">% comp.</th><th class="r">Earned</th><th class="r">Billed</th><th class="r">Outstanding</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var money=function(n){n=+n||0;return '$'+Math.round(n).toLocaleString();};
+  var C=window.HUB_CONFIG||{}, BR=C.brand||{};
+  var PROJECTS=[];
+  var earned=function(p){return (+p.fee||0)*(+p.pctComplete||0)/100;};
+  el('eb').textContent=BR.name||''; document.title=(BR.name||'OS')+' · Billing';
+
+  function load(){ window.HUBDATA.list('projects').then(function(a){ PROJECTS=a||[]; render(); }); }
+  function render(){
+    var fee=PROJECTS.reduce(function(s,p){return s+(+p.fee||0);},0);
+    var earn=PROJECTS.reduce(function(s,p){return s+earned(p);},0);
+    var billed=PROJECTS.reduce(function(s,p){return s+(+p.billedToDate||0);},0);
+    el('kFee').textContent=money(fee); el('kEarned').textContent=money(earn); el('kBilled').textContent=money(billed);
+    el('kUnbilled').textContent=money(Math.max(0,earn-billed));
+    var rows=PROJECTS.slice().sort(function(a,b){return (earned(b)-(+b.billedToDate||0))-(earned(a)-(+a.billedToDate||0));});
+    el('rows').innerHTML=rows.map(function(p){
+      var e=earned(p), b=(+p.billedToDate||0), out=e-b;
+      return '<tr><td>'+esc(p.name||'—')+'<div class="mut" style="font-size:11.5px">'+esc(p.client||'')+(p.number?' · '+esc(p.number):'')+'</div></td>'+
+        '<td><span class="ph">'+esc(p.phase||'')+'</span></td>'+
+        '<td class="r g">'+money(p.fee)+'</td>'+
+        '<td class="r mut">'+(+p.pctComplete||0)+'%</td>'+
+        '<td class="r">'+money(e)+'</td>'+
+        '<td class="r mut">'+money(b)+'</td>'+
+        '<td class="r '+(out>0.5?'accent':'mut')+'">'+money(out)+'</td></tr>';
+    }).join('')||'<tr><td colspan="7" class="mut" style="padding:15px">No projects yet.</td></tr>';
+    el('foot').innerHTML='Phase billing — <b>earned</b> = contract fee × % complete; <b>outstanding</b> = earned − billed to date (work delivered but not yet invoiced). Update % complete on the projects board.';
+  }
+  window.AssistantContext=function(){ var earn=PROJECTS.reduce(function(s,p){return s+earned(p);},0), billed=PROJECTS.reduce(function(s,p){return s+(+p.billedToDate||0);},0);
+    return { view:'billing', contractValue:Math.round(PROJECTS.reduce(function(s,p){return s+(+p.fee||0);},0)), earnedToDate:Math.round(earn), billedToDate:Math.round(billed), unbilled:Math.round(Math.max(0,earn-billed)),
+      projects:PROJECTS.map(function(p){return {name:p.name,phase:p.phase,fee:p.fee,pctComplete:p.pctComplete,earned:Math.round(earned(p)),billed:p.billedToDate,outstanding:Math.round(earned(p)-(+p.billedToDate||0))};}) }; };
+  load();
+})();
+</script>
+</body>
+</html>
